@@ -1,0 +1,6 @@
+Archivos nuevos: Modelos/Dispensador.cs, Servicios/FilaClientes.cs, Servicios/EstadoLaboratorio.cs
+Archivos modificados: Modelos/Cuenta.cs, Modelos/Operacion.cs, Estructuras/ArbolBST.cs, Estructuras/Grafo.cs,
+Servicios/Banco.cs, Servicios/CasosDePrueba.cs, Form1.cs, Form1.Designer.cs, FormLaboratorio.cs
+Form1.Designer.cs ahora incluye los botones del laboratorio, 'Llega un cliente' y la etiqueta de la fila,
+para editarlos desde el diseñador. Reemplaza tu archivo del diseñador por este.
+No cambian: Nodo, Pila, Cola, ListaEnlazada, ListaCircular, Medicion, ProcesadorCola, Program.
