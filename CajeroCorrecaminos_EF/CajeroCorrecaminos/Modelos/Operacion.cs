@@ -6,7 +6,6 @@ namespace CajeroCorrecaminos.Modelos
         Retiro,
         Transferencia,
         Reversa,
-        EliminacionBoleta,
         EliminacionBoletas
     }
 
@@ -60,11 +59,10 @@ namespace CajeroCorrecaminos.Modelos
                 TipoOperacion.Retiro => "Retiro",
                 TipoOperacion.Transferencia => "Transferencia",
                 TipoOperacion.Reversa => "Reversa",
-                TipoOperacion.EliminacionBoleta => "Eliminación de boleta",
                 _ => "Eliminación de boletas"
             };
 
-            string texto = Tipo is TipoOperacion.EliminacionBoleta or TipoOperacion.EliminacionBoletas
+            string texto = Tipo == TipoOperacion.EliminacionBoletas
                 ? $"#{Id:000} {Fecha:HH:mm:ss}  {nombre}"
                 : $"#{Id:000} {Fecha:HH:mm:ss}  {nombre}  S/ {Monto:0.00}";
 
@@ -72,8 +70,6 @@ namespace CajeroCorrecaminos.Modelos
                 texto += $"  ({CuentaOrigen} → {CuentaDestino})";
             else if (Tipo == TipoOperacion.Reversa)
                 texto += $"  (anula #{IdReferencia:000})";
-            else if (Tipo == TipoOperacion.EliminacionBoleta)
-                texto += $"  (elimina #{IdReferencia:000})";
             else if (Tipo == TipoOperacion.EliminacionBoletas)
                 texto += $"  ({Monto:0} boletas eliminadas)";
 
