@@ -69,8 +69,6 @@ namespace CajeroCorrecaminos.Estructuras
             return true;
         }
 
-        public bool EstaActiva(int a, int b) => BuscarArista(a, b)?.Activa ?? false;
-
         // Cada conexión una sola vez (a < b).
         public List<(int A, int B, int Peso, bool Activa)> Conexiones()
         {

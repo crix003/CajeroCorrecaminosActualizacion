@@ -211,6 +211,7 @@ namespace CajeroCorrecaminos.Servicios
             Registrar(op);
             origen.PilaReversas.Apilar(op);
             origen.HistorialPila.AgregarFinal(op);
+            destino.HistorialPila.AgregarFinal(op);   // el destinatario también ve la transferencia recibida
 
             return new Resultado(true,
                 $"Transferencia de S/ {monto:0.00} a la cuenta {destino.Numero} (operación #{op.Id:000}).");
@@ -264,44 +265,8 @@ namespace CajeroCorrecaminos.Servicios
             return new Resultado(true, $"Se revirtió la operación #{op.Id:000} (S/ {op.Monto:0.00}).");
         }
 
-        /// Movimientos donde participa la cuenta
-        public IEnumerable<Operacion> HistorialDe(Cuenta cuenta)
-        {
-            foreach (Operacion op in Historial)
-            {
-                if (op.CuentaOrigen == cuenta.Numero || op.CuentaDestino == cuenta.Numero)
-                    yield return op;
-            }
-        }
-
-        // Estas tres operaciones también se guardan en el historial y en el índice (árbol):
-        // así toda boleta emitida se puede consultar luego por su código.
-        public Operacion RegistrarReversa(Cuenta cuenta, Operacion operacionOriginal)
-        {
-            Operacion op = new Operacion(
-                siguienteId++,
-                TipoOperacion.Reversa,
-                cuenta.Numero,
-                operacionOriginal.CuentaDestino,
-                operacionOriginal.Monto,
-                operacionOriginal.Id);
-            Registrar(op);
-            return op;
-        }
-
-        public Operacion RegistrarEliminacionBoleta(Cuenta cuenta, Operacion boleta)
-        {
-            Operacion op = new Operacion(
-                siguienteId++,
-                TipoOperacion.EliminacionBoleta,
-                cuenta.Numero,
-                boleta.CuentaDestino,
-                boleta.Monto,
-                boleta.Id);
-            Registrar(op);
-            return op;
-        }
-
+        // Se guarda en el historial y en el índice (árbol): así esta boleta también se puede
+        // consultar luego por su código.
         public Operacion RegistrarEliminacionBoletas(Cuenta cuenta, int cantidad)
         {
             Operacion op = new Operacion(
